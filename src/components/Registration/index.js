@@ -3,6 +3,7 @@ import {Redirect, Link} from 'react-router-dom'
 import Cookies from 'js-cookie'
 import './index.css'
 import API_BASE from '../../config'
+import {FadeIn, ScaleOnHover} from '../../animations/Motion'
 
 class Registration extends Component {
   state = {
@@ -115,7 +116,7 @@ class Registration extends Component {
       full_name: fullName,
     }
 
-    const apiUrl = `${API_BASE}/api/auth/register`
+    const apiUrl = `${API_BASE}/auth/register`
     const options = {
       method: 'POST',
       headers: {
@@ -161,6 +162,7 @@ class Registration extends Component {
 
     return (
       <div className="registration-container">
+        <FadeIn>
         <form className="form-container" onSubmit={this.submitForm}>
           <img
             src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
@@ -256,9 +258,11 @@ class Registration extends Component {
             )}
           </div>
 
-          <button type="submit" className="registration-button">
-            Register
-          </button>
+          <ScaleOnHover>
+            <button type="submit" className="registration-button">
+              Register
+            </button>
+          </ScaleOnHover>
 
           {showSubmitError && <p className="error-message">*{errorMsg}</p>}
           {showSuccessMessage && (
@@ -272,6 +276,7 @@ class Registration extends Component {
             </Link>
           </div>
         </form>
+        </FadeIn>
       </div>
     )
   }

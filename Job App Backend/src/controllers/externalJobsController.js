@@ -82,3 +82,48 @@ async function getProviderJobDetails(req, res) {
 }
 
 module.exports = {listProviderJobs, getProviderJobDetails}
+
+// New helpers and endpoints: list providers and aggregate search across providers
+
+function listProviders(_req, res) {
+  return res.json({providers: PROVIDERS})
+}
+
+async function searchAcrossProviders(req, res) {
+  try {
+    const providersParam = (req.query.providers || '').trim()
+    const q = normalizeQuery(req.query.q)
+    const location = normalizeQuery(req.query.location)
+    const selected = providersParam
+      ? providersParam.split(',').map(p => p.trim()).filter(Boolean)
+      : PROVIDERS
+    const active = selected.filter(p => PROVIDERS.includes(p))
+    if (!active.length) {
+      return res.status(400).json({error_msg: 'No valid providers specified'})
+    }
+    await ensureSeeded()
+    let jobs = store.jobs.map(j => ({...j}))
+    if (q) {
+      const re = new RegExp(q, 'i')
+      jobs = jobs.filter(j => re.test(j.title) || re.test(j.jobDescription))
+    }
+    if (location) {
+      const re2 = new RegExp(location, 'i')
+      jobs = jobs.filter(j => re2.test(j.location))
+    }
+    const results = {}
+    active.forEach(provider => {
+      results[provider] = jobs.slice(0, 20).map((j, i) => makeProviderJob(provider, j, i + 1))
+    })
+    return res.json({providers: active, results})
+  } catch (err) {
+    return res.status(500).json({error_msg: 'Failed to search providers'})
+  }
+}
+
+module.exports = {
+  listProviderJobs,
+  getProviderJobDetails,
+  listProviders,
+  searchAcrossProviders,
+}

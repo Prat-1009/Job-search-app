@@ -11,6 +11,7 @@ import SimilarJobItem from '../SimilarJobItem'
 import SkillsCard from '../SkillsCard'
 import './index.css'
 import API_BASE from '../../config'
+import {FadeIn, SlideUp} from '../../animations/Motion'
 
 const apiStatusConstants = {
   initial: 'INITIAL',
@@ -67,7 +68,7 @@ class JobItemDetails extends Component {
     const {id} = params
 
     const jwtToken = Cookies.get('jwt_token')
-    const url = `${API_BASE}/api/jobs/${id}`
+    const url = `${API_BASE}/jobs/${id}`
     const options = {
       headers: {
         Authorization: `Bearer ${jwtToken}`,
@@ -148,6 +149,7 @@ class JobItemDetails extends Component {
     } = jobData
     const {description, imageUrl} = lifeAtCompany
     return (
+      <FadeIn>
       <div className="job-details-view-container">
         <div className="job-item">
           <div className="logo-title-location-container">
@@ -209,13 +211,15 @@ class JobItemDetails extends Component {
         <h1 className="similar-jobs-heading">Similar Jobs</h1>
         <ul className="similar-jobs-list">
           {similarJobsData.map(eachSimilarJob => (
-            <SimilarJobItem
-              jobDetails={eachSimilarJob}
-              key={eachSimilarJob.id}
-            />
+            <SlideUp key={eachSimilarJob.id}>
+              <SimilarJobItem
+                jobDetails={eachSimilarJob}
+              />
+            </SlideUp>
           ))}
         </ul>
       </div>
+      </FadeIn>
     )
   }
 

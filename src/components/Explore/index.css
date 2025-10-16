@@ -1,0 +1,34 @@
+.explore-container{padding:24px;max-width:1000px;margin:0 auto}
+.explore-hero{margin-bottom:24px;text-align:center}
+.explore-heading{font-size:28px;margin:0 0 8px}
+.explore-sub{color:#64748b;margin:0 0 16px}
+.explore-search{display:flex;justify-content:center;gap:8px}
+.explore-input{flex:1;max-width:520px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:6px}
+.explore-button{display:flex;align-items:center;justify-content:center;padding:10px 12px;background:#3b82f6;color:#fff;border:0;border-radius:6px;cursor:pointer}
+.explore-icon{font-size:18px}
+.explore-filters{display:flex;gap:16px;justify-content:center;margin-top:12px;color:#334155}
+.explore-filter{font-size:14px;display:flex;gap:6px;align-items:center}
+.explore-ctas{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.cta-link{padding:10px 14px;background:#111827;color:#fff;border-radius:6px;text-decoration:none}
+.cta-outline{padding:10px 14px;border:1px solid #cbd5e1;color:#0f172a;border-radius:6px;text-decoration:none;background:#fff}
+.explore-results{margin-top:8px}
+.explore-title{font-size:20px;margin:16px 0}
+.explore-provider{margin:16px 0}
+.explore-provider-name{font-size:18px;margin:8px 0}
+.explore-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.explore-item{list-style:none}
+.explore-card{border:1px solid #e2e8f0;border-radius:8px;padding:12px;background:#fff}
+.explore-job-title{font-size:16px;margin:0 0 6px}
+.explore-job-snippet{font-size:14px;color:#475569;margin:0 0 8px}
+.explore-meta{display:flex;gap:12px;color:#64748b;font-size:12px;margin-bottom:8px}
+.explore-apply{color:#2563eb;text-decoration:none;font-weight:600}
+.explore-loader,.explore-error{text-align:center;margin-top:16px}
+.explore-retry{margin-top:8px;padding:8px 12px;border:1px solid #cbd5e1;background:#fff;border-radius:6px;cursor:pointer}
+/* skeletons */
+.explore-skeletons{margin-top:16px}
+.explore-skel-header{height:16px;width:220px;background:#e5e7eb;border-radius:6px;margin:0 auto 12px}
+.skel{animation:pulse 1.5s ease-in-out infinite;background-image:linear-gradient(90deg,#f1f5f9 0px,#e2e8f0 40px,#f1f5f9 80px);background-size:120px 100%}
+.skel-line{height:10px;background:#e5e7eb;border-radius:6px;margin:8px 0}
+.skel-line.lg{width:70%}
+.skel-line.sm{width:40%}
+@keyframes pulse{0%{opacity:.85}50%{opacity:1}100%{opacity:.85}}

@@ -31,7 +31,7 @@ class Login extends Component {
     event.preventDefault()
     const {username, password} = this.state
     const userDetails = {username, password}
-    const apiUrl = `${API_BASE}/api/auth/login`
+    const apiUrl = `${API_BASE}/auth/login`
     const options = {
       method: 'POST',
       body: JSON.stringify(userDetails),

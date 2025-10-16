@@ -24,7 +24,7 @@ class ProfileCard extends Component {
   getProfile = async () => {
     this.setState({apiStatus: apiStatusConstants.inProgress})
     const token = Cookies.get('jwt_token')
-    const apiUrl = `${API_BASE}/api/profile`
+    const apiUrl = `${API_BASE}/profile`
     const options = {
       headers: {
         Authorization: `Bearer ${token}`,

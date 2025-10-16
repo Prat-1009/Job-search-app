@@ -8,6 +8,7 @@ import Header from '../Header'
 // eslint-disable-next-line import/no-unresolved
 import JobItem from '../JobItem'
 import API_BASE from '../../config'
+import {FadeIn, SlideUp} from '../../animations/Motion'
 import './index.css'
 
 const employmentTypesList = [
@@ -69,16 +70,19 @@ class AllJobs extends Component {
   state = {
     profileData: [],
     jobsData: [],
+    externalResults: {},
     checkboxInputs: [],
     radioInput: '',
     searchInput: '',
     apiStatus: apiStatusConstants.initial,
     apiJobsStatus: apiJobsStatusConstants.initial,
+    apiExternalStatus: apiJobsStatusConstants.initial,
   }
 
   componentDidMount = () => {
     this.onGetProfileDetails()
     this.onGetJobDetails()
+    this.onGetExternalJobs()
   }
 
   onGetProfileDetails = async () => {
@@ -116,7 +120,7 @@ class AllJobs extends Component {
     this.setState({apiJobsStatus: apiJobsStatusConstants.inProgress})
     const jwtToken = Cookies.get('jwt_token')
     const {checkboxInputs, radioInput, searchInput} = this.state
-    const jobsApiUrl = `${API_BASE}/api/jobs?employment_type=${checkboxInputs}&minimum_package=${radioInput}&search=${searchInput}`
+    const jobsApiUrl = `${API_BASE}/jobs?employment_type=${checkboxInputs}&minimum_package=${radioInput}&search=${searchInput}`
     const optionsJobs = {
       headers: {
         Authorization: `Bearer ${jwtToken}`,
@@ -262,11 +266,15 @@ class AllJobs extends Component {
         <p>We could not find any jobs. Try other filters.</p>
       </div>
     ) : (
-      <ul className="ul-job-items-container">
-        {jobsData.map(eachItem => (
-          <JobItem key={eachItem.id} jobData={eachItem} />
-        ))}
-      </ul>
+      <FadeIn>
+        <ul className="ul-job-items-container">
+          {jobsData.map(eachItem => (
+            <SlideUp key={eachItem.id}>
+              <JobItem jobData={eachItem} />
+            </SlideUp>
+          ))}
+        </ul>
+      </FadeIn>
     )
   }
 
@@ -328,11 +336,13 @@ class AllJobs extends Component {
 
   onSubmitSearchInput = () => {
     this.onGetJobDetails()
+    this.onGetExternalJobs()
   }
 
   onEnterSearchInput = event => {
     if (event.key === 'Enter') {
       this.onGetJobDetails()
+      this.onGetExternalJobs()
     }
   }
 
@@ -372,6 +382,7 @@ class AllJobs extends Component {
               </button>
             </div>
             {this.onRenderJobsStatus()}
+            {this.renderExternalJobs()}
           </div>
         </div>
       </>

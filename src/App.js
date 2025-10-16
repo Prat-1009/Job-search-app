@@ -3,6 +3,7 @@ import {Route, Switch, Redirect} from 'react-router-dom'
 
 import Login from './components/Login'
 import Registration from './components/Registration'
+import Explore from './components/Explore'
 import Home from './components/Home'
 import Jobs from './components/Jobs'
 
@@ -18,6 +19,7 @@ class App extends Component {
       <Switch>
         <Route exact path="/login" component={Login} />
         <Route exact path="/register" component={Registration} />
+        <Route exact path="/explore" component={Explore} />
         <ProtectedRoute exact path="/" component={Home} />
         <ProtectedRoute exact path="/jobs" component={Jobs} />
         <ProtectedRoute exact path="/jobs/:id" component={JobItemDetails} />

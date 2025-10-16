@@ -182,8 +182,8 @@ The app must have the following functionalities
 
 ```json
 {
-  "username": "rahul",
-  "password": "rahul@2021"
+  "username": "prathmesh",
+  "password": "1009prat"
 }
 ```
 
@@ -223,7 +223,7 @@ Returns a response containing the profile details
 ```json
 {
   "profile_details": {
-    "name": "Rahul Attuluri",
+    "name": "Prathmesh Dnadwate",
     "profile_image_url": "https://assets.ccbp.in/frontend/react-js/male-avatar-img.png",
     "short_bio": "Lead Software Developer and AI-ML expert"
   }
@@ -430,6 +430,8 @@ Returns a response containing the job details
 > - Don't change the component folder names as those are the files being imported into the tests.
 > - **Do not remove the pre-filled code**
 > - Want to quickly review some of the concepts you’ve been learning? Take a look at the Cheat Sheets.
-#   j o b - a p p  
- #   j o b - a p p  
+#   j o b - a p p 
+ 
+ #   j o b - a p p 
+ 
  
