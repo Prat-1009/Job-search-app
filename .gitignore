@@ -1,0 +1,8 @@
+node_modules/
+build
+
+# Environment files (root and backend)
+.env
+.env.*
+Job App Backend/.env
+Job App Backend/.env.*
