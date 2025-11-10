@@ -17,10 +17,10 @@ class App extends Component {
   render() {
     return (
       <Switch>
+        <Route exact path="/" component={Explore} />
         <Route exact path="/login" component={Login} />
         <Route exact path="/register" component={Registration} />
-        <Route exact path="/explore" component={Explore} />
-        <ProtectedRoute exact path="/" component={Home} />
+        <ProtectedRoute exact path="/home" component={Home} />
         <ProtectedRoute exact path="/jobs" component={Jobs} />
         <ProtectedRoute exact path="/jobs/:id" component={JobItemDetails} />
         <Route path="/not-found" component={NotFound} />

@@ -20,7 +20,7 @@ class Login extends Component {
     Cookies.set('jwt_token', jwtToken, {
       expires: 30,
     })
-    history.replace('/')
+    history.replace('/home')
   }
 
   onSubmitFailure = errorMsg => {
@@ -50,7 +50,7 @@ class Login extends Component {
     const {username, password, showSubmitError, errorMsg} = this.state
     const token = Cookies.get('jwt_token')
     if (token !== undefined) {
-      return <Redirect to="/" />
+      return <Redirect to="/home" />
     }
     return (
       <div className="login-container">

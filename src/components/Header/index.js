@@ -11,8 +11,11 @@ const Header = props => {
   const onClickLogout = () => {
     const {history} = props
     Cookies.remove('jwt_token')
-    history.replace('/login')
+    history.replace('/')
   }
+
+  const jwtToken = Cookies.get('jwt_token')
+  const isAuthenticated = jwtToken !== undefined
 
   return (
     <nav className="nav-header">
@@ -26,27 +29,42 @@ const Header = props => {
             />
           </Link>
 
-          <ul className="nav-bar-mobile-icons-container">
-            <li>
-              <Link to="/">
-                <AiFillHome className="nav-item-mobile-link" />
-              </Link>
-            </li>
-            <li>
-              <Link to="/jobs">
-                <BsFillBriefcaseFill className="nav-item-mobile-link" />
-              </Link>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="nav-mobile-btn"
-                onClick={onClickLogout}
-              >
-                <FiLogOut />
-              </button>
-            </li>
-          </ul>
+          {isAuthenticated ? (
+            <ul className="nav-bar-mobile-icons-container">
+              <li>
+                <Link to="/home">
+                  <AiFillHome className="nav-item-mobile-link" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/jobs">
+                  <BsFillBriefcaseFill className="nav-item-mobile-link" />
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="nav-mobile-btn"
+                  onClick={onClickLogout}
+                >
+                  <FiLogOut />
+                </button>
+              </li>
+            </ul>
+          ) : (
+            <ul className="nav-bar-mobile-icons-container">
+              <li>
+                <Link to="/login" className="nav-link-mobile">
+                  Login
+                </Link>
+              </li>
+              <li>
+                <Link to="/register" className="nav-link-mobile">
+                  Register
+                </Link>
+              </li>
+            </ul>
+          )}
         </div>
 
         <div className="nav-bar-large-container">
@@ -57,26 +75,56 @@ const Header = props => {
               alt="website logo"
             />
           </Link>
-          <ul className="nav-menu">
-            <li className="nav-menu-item">
-              <Link to="/" className="nav-link">
-                Home
-              </Link>
-            </li>
-
-            <li className="nav-menu-item">
-              <Link to="/jobs" className="nav-link">
-                Jobs
-              </Link>
-            </li>
-          </ul>
-          <button
-            type="button"
-            className="logout-desktop-btn"
-            onClick={onClickLogout}
-          >
-            Logout
-          </button>
+          {isAuthenticated ? (
+            <>
+              <ul className="nav-menu">
+                <li className="nav-menu-item">
+                  <Link to="/" className="nav-link">
+                    Explore
+                  </Link>
+                </li>
+                <li className="nav-menu-item">
+                  <Link to="/home" className="nav-link">
+                    Home
+                  </Link>
+                </li>
+                <li className="nav-menu-item">
+                  <Link to="/jobs" className="nav-link">
+                    Jobs
+                  </Link>
+                </li>
+              </ul>
+              <button
+                type="button"
+                className="logout-desktop-btn"
+                onClick={onClickLogout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <ul className="nav-menu">
+                <li className="nav-menu-item">
+                  <Link to="/" className="nav-link">
+                    Explore
+                  </Link>
+                </li>
+              </ul>
+              <div className="auth-buttons-container">
+                <Link to="/login">
+                  <button type="button" className="login-desktop-btn">
+                    Login
+                  </button>
+                </Link>
+                <Link to="/register">
+                  <button type="button" className="register-desktop-btn">
+                    Register
+                  </button>
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </nav>
