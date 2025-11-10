@@ -104,6 +104,67 @@
     display: none;
   }
 }
+
+.auth-buttons-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.login-desktop-btn {
+  font-family: 'Roboto';
+  font-weight: 600;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: transparent;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  padding: 10px 32px;
+  transition: all 0.3s ease;
+}
+
+.login-desktop-btn:hover {
+  background-color: #ffffff;
+  color: #202020;
+}
+
+.register-desktop-btn {
+  font-family: 'Roboto';
+  font-weight: 600;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: #4f46e5;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  padding: 10px 32px;
+  transition: all 0.3s ease;
+}
+
+.register-desktop-btn:hover {
+  background-color: #6366f1;
+}
+
+.nav-link-mobile {
+  font-family: 'Roboto';
+  font-weight: 500;
+  font-size: 14px;
+  color: #ffffff;
+  text-decoration: none;
+  margin-right: 15px;
+  padding: 6px 16px;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+}
+
+@media screen and (max-width: 767px) {
+  .auth-buttons-container {
+    display: none;
+  }
+}
 .nav-bar-mobile-icons-container {
   display: flex;
   align-items: center;

@@ -93,7 +93,7 @@ class Registration extends Component {
       successMsg: 'Registration successful! Redirecting to home...',
     })
     setTimeout(() => {
-      history.replace('/')
+      history.replace('/home')
     }, 2000)
   }
 
@@ -157,7 +157,7 @@ class Registration extends Component {
 
     const token = Cookies.get('jwt_token')
     if (token !== undefined) {
-      return <Redirect to="/" />
+      return <Redirect to="/home" />
     }
 
     return (
